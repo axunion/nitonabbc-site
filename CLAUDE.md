@@ -4,32 +4,32 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-仁戸名聖書バプテスト教会のウェブサイト。Astro 5による静的サイト。
+Static website for Nitonabbc Church (仁戸名聖書バプテスト教会), built with Astro 5.
 
 - **Site URL:** https://nitonabbc.org
-- **Deployment:** Cloudflare Pages (main branchへのpushで自動デプロイ)
-- **Language:** 日本語UI / 英語コード
+- **Deployment:** Cloudflare Pages (auto-deployed on push to main)
+- **Language:** Japanese UI / English code
 
 ## Commands
 
 ```bash
-pnpm dev     # 開発サーバー起動
-pnpm build   # 型チェック + 本番ビルド
-pnpm preview # ビルド結果のプレビュー
+pnpm dev     # Start dev server
+pnpm build   # Type check + production build
+pnpm preview # Preview production build
 pnpm check   # biome lint/format + astro typecheck
-pnpm fix     # biome lint/format 自動修正
+pnpm fix     # biome lint/format auto-fix
 ```
 
 ## Architecture
 
 ### Content Collections
 
-イベント記事は `src/content/specials/{YEAR}/{event-slug}/` に配置:
+Event articles live in `src/content/specials/{YEAR}/{event-slug}/`:
 
 ```
 src/content/specials/2025/summer-evangelistic/
-├── index.md       # frontmatter + 本文
-└── brochure.webp  # カバー画像
+├── index.md       # frontmatter + body
+└── brochure.webp  # cover image
 ```
 
 **Frontmatter:**
@@ -40,15 +40,15 @@ tags: ["2025"]
 cover: "./brochure.webp"
 ```
 
-新規記事は `/create-event {年} {スラグ}` スキルで作成。
+Create new articles with the `/create-event {year} {slug}` skill.
 
 ### Theming System
 
-スクロールによる動的テーマ切り替え:
-- セクションに `data-scroll="theme-name"` 属性を設定
-- `src/scripts/scroll.ts` がIntersectionObserverで検知
-- bodyクラスを `theme-light`, `theme-dark`, `theme-blue` 等に変更
-- テーマ定義は `src/styles/themes.css`
+Dynamic theme switching on scroll:
+- Set `data-scroll="theme-name"` attribute on sections
+- `src/scripts/scroll.ts` detects intersections via IntersectionObserver
+- Swaps body class among `theme-light`, `theme-dark`, `theme-blue`, etc.
+- Theme definitions in `src/styles/themes.css`
 
 ### Path Aliases
 
@@ -60,17 +60,17 @@ import Layout from "@/layouts/Layout.astro";
 
 ## Key Files
 
-| ファイル | 説明 |
-|---------|------|
-| `src/content/config.ts` | コンテンツコレクションのスキーマ定義 |
-| `src/pages/specials/[...slug].astro` | イベント記事の動的ルート |
-| `src/styles/themes.css` | テーマカラー定義 |
-| `src/scripts/scroll.ts` | スクロールによるテーマ切り替え |
-| `src/consts.ts` | 環境変数・定数 |
+| File | Description |
+|------|-------------|
+| `src/content/config.ts` | Content collection schema definitions |
+| `src/pages/specials/[...slug].astro` | Dynamic route for event articles |
+| `src/styles/themes.css` | Theme color definitions |
+| `src/scripts/scroll.ts` | Scroll-based theme switching |
+| `src/consts.ts` | Environment variables and constants |
 
 ## Environment Variables
 
 ```
-PUBLIC_RECAPTCHA_SITE_KEY  # reCAPTCHA v3サイトキー
-PUBLIC_CONTACT_ENDPOINT    # お問い合わせフォーム送信先
+PUBLIC_RECAPTCHA_SITE_KEY  # reCAPTCHA v3 site key
+PUBLIC_CONTACT_ENDPOINT    # Contact form submission endpoint
 ```

@@ -30,17 +30,15 @@ Astroの[コンテンツコレクション](https://docs.astro.build/ja/guides/c
 
 Claude Codeの `/create-event {年} {スラグ}` スキルで作成できます。
 
-手動の場合は `src/content/specials/_template/` を `src/content/specials/{YYYY}/{event-slug}/` にコピーし、frontmatterを編集してください。
-
 ## Commands
 
-| コマンド              | 説明                         |
-|----------------------|------------------------------|
-| pnpm dev             | 開発サーバーの起動           |
-| pnpm build           | 本番用ビルド                  |
-| pnpm preview         | ビルドのローカルプレビュー   |
-| pnpm check           | biome lint/formatチェック    |
-| pnpm check:write     | biome lint/format自動修正    |
+| コマンド          | 説明                               |
+|------------------|------------------------------------|
+| pnpm dev         | 開発サーバーの起動                 |
+| pnpm build       | 本番用ビルド                       |
+| pnpm preview     | ビルドのローカルプレビュー         |
+| pnpm check       | biome lint/format + astro typecheck |
+| pnpm fix         | biome lint/format自動修正          |
 
 ## Deployment
 

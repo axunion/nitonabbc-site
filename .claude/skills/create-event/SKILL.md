@@ -1,17 +1,19 @@
 ---
-description: イベント記事を新規作成する
-argument-hint: [年] [イベントスラグ]
+name: create-event
+description: Create a new event article
+argument-hint: "[year] [event-slug]"
+allowed-tools: Read, Write, Bash(mkdir *)
 ---
 
-template.md の内容を元に src/content/specials/$0/$1/index.md を作成してください。
+Create `src/content/specials/$0/$1/index.md` based on `template.md`.
 
-1. src/content/specials/$0/$1/ ディレクトリを作成
-2. このスキルの template.md を読み取り、その内容で src/content/specials/$0/$1/index.md を作成
-3. ユーザーにイベントのタイトルと日付（YYYY-MM-DD）を質問
-4. frontmatterを更新:
-   - date: ユーザー指定の日付
-   - title: ユーザー指定のタイトル
-   - tags: ["$0"]
-   - cover: "./brochure.webp"（変更不要）
-5. 本文中の「イベントタイトル」もユーザー指定のタイトルに置換
-6. 完了後、カバー画像 brochure.webp を src/content/specials/$0/$1/ に配置するようユーザーに案内
+1. Create directory `src/content/specials/$0/$1/`
+2. Read `template.md` from this skill and write it to `src/content/specials/$0/$1/index.md`
+3. Ask the user for the event title and date (YYYY-MM-DD)
+4. Update frontmatter:
+   - `date`: user-specified date
+   - `title`: user-specified title
+   - `tags`: `["$0"]`
+   - `cover`: `"./brochure.webp"` (no change needed)
+5. Replace `イベントタイトル` in the body with the user-specified title
+6. After completion, remind the user to place `brochure.webp` in `src/content/specials/$0/$1/`
