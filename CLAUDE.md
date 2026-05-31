@@ -13,11 +13,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-pnpm dev          # 開発サーバー起動
-pnpm build        # 型チェック + 本番ビルド
-pnpm preview      # ビルド結果のプレビュー
-pnpm check        # biome lint/format チェック
-pnpm check:write  # biome lint/format 自動修正
+pnpm dev     # 開発サーバー起動
+pnpm build   # 型チェック + 本番ビルド
+pnpm preview # ビルド結果のプレビュー
+pnpm check   # biome lint/format + astro typecheck
+pnpm fix     # biome lint/format 自動修正
 ```
 
 ## Architecture

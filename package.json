@@ -2,14 +2,27 @@
   "name": "nitonabbc-site",
   "type": "module",
   "version": "0.0.1",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.16.0",
+      "onFail": "warn"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.5.0",
+      "onFail": "warn"
+    }
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "biome check ./src",
-    "check:write": "biome check --write ./src"
+    "check": "biome check ./src && astro check",
+    "fix": "biome check --write ./src",
+    "prepare": "lefthook install"
   },
   "dependencies": {
     "@astrojs/check": "0.9.6",
@@ -19,10 +32,12 @@
     "astro": "5.17.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.13",
-    "@iconify-json/line-md": "^1.2.8",
+    "@astrojs/check": "0.9.9",
+    "@biomejs/biome": "2.4.15",
+    "@iconify-json/line-md": "^1.2.16",
     "@iconify-json/mdi": "^1.2.3",
     "@types/grecaptcha": "^3.0.9",
-    "astro-icon": "^1.1.5"
+    "astro-icon": "^1.1.5",
+    "lefthook": "^2.1.9"
   }
 }
