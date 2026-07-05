@@ -12,7 +12,7 @@ export async function GET(context) {
     description: SITE_DESCRIPTION,
     site: context.site,
     items: sortedPosts.map((post) => ({
-      link: `/specials/${post.slug}/`,
+      link: `/specials/${post.id}/`,
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.date,

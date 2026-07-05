@@ -7,10 +7,11 @@
 プロジェクトの主なディレクトリ構成です。
 
 ```
+content/
+  specials/     # コンテンツコレクション（下記参照）
 public/
 src/
   components/   # UIコンポーネント
-  content/      # コンテンツコレクション（下記参照）
   layouts/      # レイアウト
   pages/        # ページ
 astro.config.mjs
@@ -20,11 +21,14 @@ tsconfig.json
 
 ## Content Collections (Astro)
 
-`src/content/` ディレクトリには、イベントやお知らせなどのMarkdownファイルが年ごと・カテゴリごとに整理されています。
+`content/` ディレクトリには、イベントやお知らせなどのMarkdownファイルが年ごと・カテゴリごとに整理されています。
 Astroの[コンテンツコレクション](https://docs.astro.build/ja/guides/content-collections/)機能を利用し、
 `getCollection()` で各コレクションのデータを取得できます。これにより、型安全に記事やイベント情報を管理できます。
 
-例: `src/content/specials/` 以下に年度・イベントごとのディレクトリがあり、各イベントの詳細や画像が格納されています。
+長く残すコンテンツ（`content/`）と日々更新するページ（`src/`）を分ける方針のため、コンテンツは `src/` の外に置いています。
+スキーマは `src/content.config.ts` で定義しています。
+
+例: `content/specials/` 以下に年度・イベントごとのディレクトリがあり、各イベントの詳細や画像が格納されています。
 
 ### 記事の追加方法
 

@@ -6,7 +6,7 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Project Overview
 
-Static website for Nitonabbc Church (仁戸名聖書バプテスト教会), built with Astro 5.
+Static website for Nitonabbc Church (仁戸名聖書バプテスト教会), built with Astro 7.
 
 - **Site URL:** https://nitonabbc.org
 - **Deployment:** Cloudflare Pages (auto-deployed on push to main)
@@ -83,7 +83,8 @@ pnpm fix     # biome lint/format auto-fix
 
 ### Content Collections
 
-Event articles live in `src/content/specials/{YEAR}/{event-slug}/` (schema: `src/content/config.ts`).
+Event articles live in `content/specials/{YEAR}/{event-slug}/` (schema: `src/content.config.ts`).
+Content is kept outside `src/` on purpose: articles are long-lived and rarely change, while `src/` (pages, styles, scripts) evolves freely.
 Create new articles with the `/create-event {year} {slug}` skill.
 
 ### Theming System
@@ -106,7 +107,7 @@ import Layout from "@/layouts/Layout.astro";
 
 | File | Description |
 |------|-------------|
-| `src/content/config.ts` | Content collection schema definitions |
+| `src/content.config.ts` | Content collection schema definitions |
 | `src/pages/specials/[...slug].astro` | Dynamic route for event articles |
 | `src/styles/themes.css` | Theme color definitions |
 | `src/scripts/scroll.ts` | Scroll-based theme switching |
