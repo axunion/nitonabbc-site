@@ -10,7 +10,7 @@ Static website for Nitonabbc Church (仁戸名聖書バプテスト教会), buil
 ## Content
 
 Event articles live in `content/specials/{YEAR}/{event-slug}/`, outside `src/` on purpose: articles are long-lived and rarely change, while `src/` evolves freely.
-Create new articles with the `/create-event {year} {slug}` skill.
+Create new articles with the `/create-event [year]` skill.
 
 ## Theming
 
