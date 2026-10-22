@@ -9,10 +9,17 @@ Create `content/specials/{year}/{slug}/index.md` based on `template.md`, then co
 
 1. Determine `{year}`: `$0` if given, otherwise the current year (`date +%Y`)
 2. Determine `{slug}`:
-   - List existing slugs with `ls -d content/specials/*/*/` and dedupe them across years
-   - Exclude slugs that already exist under `content/specials/{year}/`
-   - Take each slug's seasonal date: the month-day of `date` in the frontmatter of its most recent article (`grep -H '^date:' content/specials/*/{slug}/index.md`)
-   - Rank by how soon that month-day next comes up from today, wrapping into the next year if it has passed (ties: more years of articles first, then most recent) and offer the top 3 with `AskUserQuestion`; the automatic "Other" option covers a new slug typed by the user
+   - Events recur every year in this order, January to December:
+     1. `easter`
+     2. `summer-evangelistic`
+     3. `summer-camp`
+     4. `autumn-evangelistic`
+     5. `christmas-concert`
+     6. `christmas-kids`
+     7. `christmas-worship`
+   - List the slugs that already exist under `content/specials/{year}/` (`ls -d content/specials/{year}/*/`)
+   - Find the last of them in the order above (ignore slugs not in the list); the candidates are the slugs after it that do not exist yet, in order. If none exist yet, start from the top of the list
+   - Offer the first 3 candidates with `AskUserQuestion`; the automatic "Other" option covers a slug skipped earlier in the order or a new one typed by the user
    - If fewer than 2 candidates remain, `AskUserQuestion` is not usable: ask for the slug in plain chat instead
    - A typed slug must be lowercase kebab-case
 3. If `content/specials/{year}/{slug}/` already exists, stop and tell the user; never overwrite an existing article
