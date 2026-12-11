@@ -5,10 +5,22 @@ interface Props extends HTMLAttributes<"button"> {
   variant?: "text" | "contained" | "outlined";
 }
 
-const { type = "button", variant = "text" } = Astro.props;
+const {
+  type = "button",
+  variant = "text",
+  "aria-label": ariaLabel,
+  "aria-expanded": ariaExpanded,
+  "aria-controls": ariaControls,
+} = Astro.props;
 ---
 
-<button type={type} class:list={["button", variant]}>
+<button
+  type={type}
+  class:list={["button", variant]}
+  aria-label={ariaLabel}
+  aria-expanded={ariaExpanded}
+  aria-controls={ariaControls}
+>
   <span>
     <slot />
   </span>
