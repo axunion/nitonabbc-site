@@ -5,7 +5,7 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "^24",
+      "version": "^26",
       "onFail": "download"
     },
     "packageManager": {
@@ -25,17 +25,17 @@
     "fix": "biome check --write src"
   },
   "dependencies": {
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.4",
-    "astro": "7.4.2"
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.5.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@biomejs/biome": "2.6.2",
+    "@biomejs/biome": "2.6.10",
     "@iconify-json/line-md": "^1.2.16",
     "@iconify-json/mdi": "^1.2.3",
     "@types/grecaptcha": "^3.0.9",
-    "astro-icon": "^1.1.5",
-    "lefthook": "^2.1.9"
+    "astro-icon": "^1.2.0",
+    "lefthook": "^2.3.2"
   }
 }
