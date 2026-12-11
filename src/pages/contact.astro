@@ -1,10 +1,11 @@
 ---
 import "@/styles/keyframes.css";
-import { Icon } from "astro-icon/components";
 import Button from "@/components/Button.astro";
 import Heading from "@/components/Heading.astro";
 import InputRadio from "@/components/InputRadio.astro";
 import InputText from "@/components/InputText.astro";
+import AlertCircleIcon from "@/icons/alert-circle.svg";
+import ConfirmCircleIcon from "@/icons/confirm-circle.svg";
 import Layout from "@/layouts/Layout.astro";
 
 const meta = {
@@ -128,7 +129,7 @@ const meta = {
       <section class="block" data-scroll="theme-light">
         <div class="box done">
           <h3 class="h3">
-            <Icon name="line-md:confirm-circle" />
+            <ConfirmCircleIcon class="icon" />
             <span>送信しました</span>
           </h3>
           <p>内容を確認次第、折り返しご連絡いたします。</p>
@@ -140,7 +141,7 @@ const meta = {
       <section class="block" data-scroll="theme-light">
         <div class="box error">
           <h3 class="h3">
-            <Icon name="line-md:alert-circle" />
+            <AlertCircleIcon class="icon" />
             <span>送信に失敗しました</span>
           </h3>
           <p x-show="errorType === 'recaptcha'">セキュリティ認証に失敗しました。ページを再読み込みしてお試しください。</p>
@@ -232,7 +233,7 @@ const meta = {
     color: var(--color-accent);
   }
 
-  [data-icon] {
+  .icon {
     height: 2em;
     width: 2em;
   }

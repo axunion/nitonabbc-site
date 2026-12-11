@@ -1,13 +1,17 @@
 ---
-import { Icon } from "astro-icon/components";
 import Button from "@/components/Button.astro";
+import CommentQuestionOutlineIcon from "@/icons/comment-question-outline.svg";
+import EventNoteIcon from "@/icons/event-note.svg";
+import HomeCircleOutlineIcon from "@/icons/home-circle-outline.svg";
+import InvoiceTextSendOutlineIcon from "@/icons/invoice-text-send-outline.svg";
+import TrainCarIcon from "@/icons/train-car.svg";
 ---
 
 <nav class="nav" aria-label="Main navigation" aria-hidden="true">
   <ul role="menubar">
     <li class="li" role="none">
       <a class="a" href="/" role="menuitem">
-        <Icon name="mdi:home-circle-outline" />
+        <HomeCircleOutlineIcon class="icon" />
         <div>
           <div class="en">About the Church</div>
           <div class="ja">教会について</div>
@@ -17,7 +21,7 @@ import Button from "@/components/Button.astro";
 
     <li class="li" role="none">
       <a class="a" href="/specials/list/1" role="menuitem">
-        <Icon name="mdi:event-note" />
+        <EventNoteIcon class="icon" />
         <div>
           <div class="en">Event Information</div>
           <div class="ja">イベントのご案内</div>
@@ -27,7 +31,7 @@ import Button from "@/components/Button.astro";
 
     <li class="li" role="none">
       <a class="a" href="/access" role="menuitem">
-        <Icon name="mdi:train-car" />
+        <TrainCarIcon class="icon" />
         <div>
           <div class="en">Access</div>
           <div class="ja">アクセス</div>
@@ -37,7 +41,7 @@ import Button from "@/components/Button.astro";
 
     <li class="li" role="none">
       <a class="a" href="/faq" role="menuitem">
-        <Icon name="mdi:comment-question-outline" />
+        <CommentQuestionOutlineIcon class="icon" />
         <div>
           <div class="en">FAQ</div>
           <div class="ja">よくある質問</div>
@@ -47,7 +51,7 @@ import Button from "@/components/Button.astro";
 
     <li class="li" role="none">
       <a class="a" href="/contact" role="menuitem">
-        <Icon name="mdi:invoice-text-send-outline" />
+        <InvoiceTextSendOutlineIcon class="icon" />
         <div>
           <div class="en">Contact Us</div>
           <div class="ja">お問い合わせ</div>
@@ -141,7 +145,7 @@ import Button from "@/components/Button.astro";
     line-height: 1.2;
   }
 
-  [data-icon] {
+  .icon {
     height: 2em;
     width: 2em;
   }

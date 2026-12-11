@@ -1,6 +1,6 @@
 ---
-import { Icon } from "astro-icon/components";
 import Heading from "@/components/Heading.astro";
+import QuestionBoxMultipleOutlineIcon from "@/icons/question-box-multiple-outline.svg";
 import Layout from "@/layouts/Layout.astro";
 
 const meta = {
@@ -16,7 +16,7 @@ const meta = {
 
     <dl class="dl">
       <dt class="dt">
-        <Icon name="mdi:question-box-multiple-outline" />
+        <QuestionBoxMultipleOutlineIcon class="icon" />
         <span>必要な持ち物はありますか？</span>
       </dt>
       <dd class="dd">
@@ -24,7 +24,7 @@ const meta = {
       </dd>
 
       <dt class="dt">
-        <Icon name="mdi:question-box-multiple-outline" />
+        <QuestionBoxMultipleOutlineIcon class="icon" />
         <span>どんな服装が良いですか？</span>
       </dt>
       <dd class="dd">
@@ -32,7 +32,7 @@ const meta = {
       </dd>
 
       <dt class="dt">
-        <Icon name="mdi:question-box-multiple-outline" />
+        <QuestionBoxMultipleOutlineIcon class="icon" />
         <span>開始時間のどれくらい前に到着すれば良いですか？</span>
       </dt>
       <dd class="dd">
@@ -40,7 +40,7 @@ const meta = {
       </dd>
 
       <dt class="dt">
-        <Icon name="mdi:question-box-multiple-outline" />
+        <QuestionBoxMultipleOutlineIcon class="icon" />
         <span>特別なしきたりやマナーはありますか？</span>
       </dt>
       <dd class="dd">
@@ -48,7 +48,7 @@ const meta = {
       </dd>
 
       <dt class="dt">
-        <Icon name="mdi:question-box-multiple-outline" />
+        <QuestionBoxMultipleOutlineIcon class="icon" />
         <span>小さな子供も参加できますか？</span>
       </dt>
       <dd class="dd">
@@ -56,7 +56,7 @@ const meta = {
       </dd>
 
       <dt class="dt">
-        <Icon name="mdi:question-box-multiple-outline" />
+        <QuestionBoxMultipleOutlineIcon class="icon" />
         <span>キリスト教以外の宗教を信仰していますが、参加できますか？</span>
       </dt>
       <dd class="dd">
@@ -64,7 +64,7 @@ const meta = {
       </dd>
 
       <dt class="dt">
-        <Icon name="mdi:question-box-multiple-outline" />
+        <QuestionBoxMultipleOutlineIcon class="icon" />
         <span>お体の不自由な方のための手伝いはありますか？</span>
       </dt>
       <dd class="dd">
@@ -90,7 +90,7 @@ const meta = {
     margin: 0 0 1em;
   }
 
-  [data-icon] {
+  .icon {
     flex-shrink: 0;
     height: 1.5em;
     width: 1.5em;

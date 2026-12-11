@@ -1,5 +1,5 @@
 ---
-import { Icon } from "astro-icon/components";
+import InstagramIcon from "@/icons/instagram.svg";
 ---
 
 <footer class="footer" data-scroll="theme-dark">
@@ -9,7 +9,7 @@ import { Icon } from "astro-icon/components";
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon name="mdi:instagram" />
+      <InstagramIcon class="icon" />
     </a>
 
     <a
@@ -54,9 +54,5 @@ import { Icon } from "astro-icon/components";
   .icon {
     fill: currentColor;
     height: 2em;
-  }
-
-  [data-icon] {
-    font-size: 2em;
   }
 </style>

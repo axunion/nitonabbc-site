@@ -32,10 +32,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@biomejs/biome": "2.6.10",
-    "@iconify-json/line-md": "^1.2.16",
-    "@iconify-json/mdi": "^1.2.3",
     "@types/grecaptcha": "^3.0.9",
-    "astro-icon": "^1.2.0",
     "lefthook": "^2.3.2"
   }
 }

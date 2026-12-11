@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getCollection, render } from "astro:content";
-import { Icon } from "astro-icon/components";
+import QuestionBoxMultipleOutlineIcon from "@/icons/question-box-multiple-outline.svg";
 import Layout from "@/layouts/SpecialsLayout.astro";
 
 type Props = CollectionEntry<"specials">;
@@ -24,7 +24,7 @@ const { Content } = await render(post);
 
     <div class="faq">
       <a class="faq-link" href="/faq">
-        <Icon name="mdi:question-box-multiple-outline" />
+        <QuestionBoxMultipleOutlineIcon class="icon" />
 
         <span>
           教会に関する一般的なご質問と回答は
@@ -59,7 +59,7 @@ const { Content } = await render(post);
     text-decoration: none;
   }
 
-  [data-icon] {
+  .icon {
     flex-shrink: 0;
     height: 2em;
     width: 2em;
